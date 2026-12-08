@@ -88,11 +88,11 @@
 <h4>유류비 계산기</h4>
 <div class="calc-grid">
 <label>차량 종류<select id="fuelType">
-<option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">가스(LPG)</option><option value="electric">전기차</option><option value="hybrid-gasoline">휘발유 하이브리드(혼종)</option><option value="hybrid-diesel">경유 하이브리드(혼종)</option><option value="hybrid-lpg">LPG 하이브리드(혼종)</option>
+<option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">가스(LPG)</option><option value="electric">전기차</option>
 </select></label>
 <label>주행거리 (km)<input id="travelKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="예: 120"></label>
 <label id="unitPriceLabel">유가 (원/L)<input id="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 1700"></label>
-<label id="efficiencyBox" hidden>적용 연비 (km/L)<input id="customEfficiency" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="하이브리드 적용 연비 입력"></label>
+
 </div>
 <p id="fuelNote" class="muted">휘발유 기준연비: 10km/L</p>
 <p id="fuelResult" class="calc-result" aria-live="polite">거리와 단가를 입력하면 계산 결과가 표시됩니다.</p>
@@ -101,29 +101,19 @@
 <script>
 function updateFuelResult(){
 const type=document.getElementById('fuelType').value;
-const hybrid=type.startsWith('hybrid-');
 const electric=type==='electric';
-const baseRate=electric?4:(type==='lpg'?7:10);
-const efficiencyBox=document.getElementById('efficiencyBox');
-efficiencyBox.hidden=!hybrid;
+const rate=electric?4:(type==='lpg'?7:10);
 document.getElementById('unitPriceLabel').firstChild.textContent=electric?'충전단가 (원/kWh)':'유가 (원/L)';
-const note=document.getElementById('fuelNote');
-note.textContent=hybrid?'※ 하이브리드(혼종) 차량의 별도 지급기준은 미확정입니다. 적용할 기준연비를 직접 입력하세요.':electric?'전기차 기준전비: 4km/kWh':type==='lpg'?'LPG 기준연비: 7km/L':'휘발유·경유 기준연비: 10km/L';
+document.getElementById('fuelNote').textContent=electric?'전기차 기준전비: 4km/kWh':type==='lpg'?'LPG 기준연비: 7km/L':'휘발유·경유 기준연비: 10km/L';
 const kmText=document.getElementById('travelKm').value;
 const priceText=document.getElementById('unitPrice').value;
-const efficiencyText=document.getElementById('customEfficiency').value;
-const rate=hybrid?Number(efficiencyText):baseRate;
 const result=document.getElementById('fuelResult');
-if(kmText===''||priceText===''||(hybrid&&efficiencyText==='')){
-result.textContent=hybrid?'하이브리드 적용 연비, 주행거리, 유가를 입력해주세요.':'거리와 단가를 입력하면 계산 결과가 표시됩니다.';
-return;
-}
+if(kmText===''||priceText===''){result.textContent='거리와 단가를 입력하면 계산 결과가 표시됩니다.';return;}
 const km=Number(kmText),price=Number(priceText);
-if(!Number.isFinite(km)||!Number.isFinite(price)||!Number.isFinite(rate)||km<0||price<0||rate<=0){result.textContent='0 이상의 거리와 단가, 0보다 큰 연비를 입력해주세요.';return;}
-const amount=Math.round(km/rate*price);
-result.textContent='예상 지급액: '+amount.toLocaleString('ko-KR')+'원 (거리 '+km.toLocaleString('ko-KR')+'km ÷ '+rate+'km/'+(electric?'kWh':'L')+' × '+price.toLocaleString('ko-KR')+'원)';
+if(!Number.isFinite(km)||!Number.isFinite(price)||km<0||price<0){result.textContent='0 이상의 거리와 단가를 입력해주세요.';return;}
+result.textContent='예상 지급액: '+Math.round(km/rate*price).toLocaleString('ko-KR')+'원 (거리 '+km.toLocaleString('ko-KR')+'km ÷ '+rate+'km/'+(electric?'kWh':'L')+' × '+price.toLocaleString('ko-KR')+'원)';
 }
-['fuelType','travelKm','unitPrice','customEfficiency'].forEach(id=>document.getElementById(id).addEventListener('input',updateFuelResult));
+['fuelType','travelKm','unitPrice'].forEach(id=>document.getElementById(id).addEventListener('input',updateFuelResult));
 updateFuelResult();
 
 const tbody=document.querySelector('#companyTable tbody');
