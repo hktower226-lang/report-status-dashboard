@@ -6,6 +6,7 @@
 <title>보고양식 및 임대사 약속사항</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,'Noto Sans KR',sans-serif;max-width:800px;margin:20px auto;padding:0 14px;line-height:1.5;color:#243447;background:#f5f7fa}h2{border-bottom:2px solid #2c3e50;padding-bottom:8px;margin-top:30px;color:#2c3e50}.form-group{background:#fff;padding:17px;border:1px solid #dde3ea;border-radius:10px;margin-bottom:18px;box-shadow:0 2px 9px #152a3c0b}textarea{width:100%;height:180px;font-family:monospace;padding:11px;border:1px solid #cbd5e1;border-radius:5px;resize:vertical;font-size:14px}button{background:#219653;color:#fff;border:0;padding:10px 15px;border-radius:5px;cursor:pointer;font-weight:bold;margin-top:7px}button:hover{background:#187f45}#searchInput{width:100%;padding:11px;margin-bottom:12px;border:1px solid #27ae60;border-radius:5px;font-size:14px}.table-container{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;min-width:490px}th,td{border:1px solid #ddd;padding:10px;text-align:left;font-size:14px}th{background:#2c3e50;color:#fff;text-align:center}td.center{text-align:center}tr:nth-child(even){background:#f2f5f8}.muted{color:#64748b;font-size:13px}#status{margin:8px 0;font-size:13px;color:#57677a}
+.rules h3{margin-top:0}.rules ul{padding-left:23px}.rules li{margin:5px 0}.rules-table{min-width:440px}.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.calc-grid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:bold}.calc-grid input,.calc-grid select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;font-size:15px}.calc-result{padding:12px;background:#eef7f1;border-radius:6px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -53,7 +54,45 @@
 현장명: 
 출근일자: 
 ☆현장,임대사 명함. 현장개요표 사진첨부</textarea><button data-copy="form4">양식 4 복사하기</button></div>
+
+<h2>💳 체크카드 사용기준 및 지급규정</h2>
+<div class="form-group rules">
+<h3>1. 차량 비치 조합카드</h3>
+<p><strong>사용 가능 항목</strong></p>
+<ul><li>차량 주유비</li><li>차량 수리비</li><li>주차비</li><li>집회 식대: <strong>1인당 10,000원 초과 사용 절대 금지</strong></li></ul>
+<p><strong>필수 준수사항</strong></p>
+<ul><li>카드 사용 시 <strong>지출품의서 작성 필수</strong></li><li>카드는 반드시 차량 썬바이저 카드보관함의 지정 위치에 비치</li></ul>
+</div>
+<div class="form-group rules">
+<h3>2. 지부 조합카드</h3>
+<p><strong>사용 가능 항목</strong></p>
+<ul><li>지부장 조직활동 관련 비용(식대, 교통비 등)</li><li>승인된 지부 행사비: <strong>승인 지원금액 한도 내 사용</strong></li></ul>
+</div>
+<div class="form-group rules">
+<h3>3. 식비 지급기준</h3>
+<div class="table-container"><table class="rules-table"><thead><tr><th>구분</th><th>1인당 지급기준</th><th>적용 내용</th></tr></thead><tbody>
+<tr><td>대외 식비</td><td>50,000원</td><td>임대사 교섭</td></tr>
+<tr><td>일반 식비</td><td>10,000원</td><td>일반 식사</td></tr>
+<tr><td>석식</td><td>20,000원</td><td>회의 및 기타 활동 시 석식 발생</td></tr>
+</tbody></table></div>
+<p class="muted">※ 차량 비치 조합카드로 결제하는 집회 식대는 별도로 1인당 10,000원 초과 사용 금지</p>
+</div>
+<div class="form-group rules">
+<h3>4. 개인차량 유류비 지급기준</h3>
+<p>개인차량 사용 시 <strong>주행거리 ÷ 연료별 기준연비 × 해당 유가</strong>로 산출합니다.</p>
+<div class="table-container"><table class="rules-table"><thead><tr><th>차량 연료</th><th>기준연비</th><th>계산식</th></tr></thead><tbody>
+<tr><td>휘발유·경유</td><td>10km/L</td><td>주행거리 ÷ 10 × 유가</td></tr>
+<tr><td>가스(LPG)</td><td>7km/L</td><td>주행거리 ÷ 7 × 유가</td></tr>
+<tr><td>전기</td><td>4km/kWh</td><td>주행거리 ÷ 4 × 전기 충전단가</td></tr>
+</tbody></table></div>
+<h4>유류비 계산기</h4>
+<div class="calc-grid"><label>차량 연료<select id="fuelType"><option value="10">휘발유·경유</option><option value="7">가스(LPG)</option><option value="4">전기</option></select></label><label>주행거리(km)<input id="travelKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="예: 120"></label><label>유가/충전단가(원/L 또는 원/kWh)<input id="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 1700"></label></div>
+<p id="fuelResult" class="calc-result" aria-live="polite">거리와 단가를 입력하면 계산 결과가 표시됩니다.</p>
+</div>
+
 <script>
+function updateFuelResult(){const rate=Number(document.getElementById('fuelType').value);const km=document.getElementById('travelKm').value;const price=document.getElementById('unitPrice').value;document.getElementById('fuelResult').textContent=(km!==''&&price!==''&&Number(km)>=0&&Number(price)>=0)?'예상 지급액: '+Math.round(Number(km)/rate*Number(price)).toLocaleString('ko-KR')+'원':'거리와 단가를 입력하면 계산 결과가 표시됩니다.'}['fuelType','travelKm','unitPrice'].forEach(id=>document.getElementById(id).addEventListener('input',updateFuelResult));
+
 const tbody=document.querySelector('#companyTable tbody');
 let companies=[];
 function render(){const q=document.querySelector('#searchInput').value.trim().toLocaleLowerCase();tbody.replaceChildren();const filtered=companies.filter(x=>(x.name+' '+x.promise).toLocaleLowerCase().includes(q));filtered.forEach((x,i)=>{const tr=document.createElement('tr');[String(i+1),x.name,x.promise].forEach((value,j)=>{const td=document.createElement('td');td.textContent=value;if(j===0)td.className='center';tr.appendChild(td)});tbody.appendChild(tr)});document.querySelector('#status').textContent=`${filtered.length}개 업체 표시 / 전체 ${companies.length}개`}
