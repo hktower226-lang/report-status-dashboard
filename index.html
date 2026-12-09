@@ -6,7 +6,7 @@
 <title>보고양식 및 임대사 약속사항</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,'Noto Sans KR',sans-serif;max-width:800px;margin:20px auto;padding:0 14px;line-height:1.5;color:#243447;background:#f5f7fa}h2{border-bottom:2px solid #2c3e50;padding-bottom:8px;margin-top:30px;color:#2c3e50}.form-group{background:#fff;padding:17px;border:1px solid #dde3ea;border-radius:10px;margin-bottom:18px;box-shadow:0 2px 9px #152a3c0b}textarea{width:100%;height:180px;font-family:monospace;padding:11px;border:1px solid #cbd5e1;border-radius:5px;resize:vertical;font-size:14px}button{background:#219653;color:#fff;border:0;padding:10px 15px;border-radius:5px;cursor:pointer;font-weight:bold;margin-top:7px}button:hover{background:#187f45}#searchInput{width:100%;padding:11px;margin-bottom:12px;border:1px solid #27ae60;border-radius:5px;font-size:14px}.table-container{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;min-width:490px}th,td{border:1px solid #ddd;padding:10px;text-align:left;font-size:14px}th{background:#2c3e50;color:#fff;text-align:center}td.center{text-align:center}tr:nth-child(even){background:#f2f5f8}.muted{color:#64748b;font-size:13px}#status{margin:8px 0;font-size:13px;color:#57677a}
-.rules h3{margin-top:0}.rules ul{padding-left:23px}.rules li{margin:5px 0}.rules-table{min-width:440px}.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.calc-grid label[hidden]{display:none}.calc-grid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:bold}.calc-grid input,.calc-grid select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;font-size:15px}.calc-result{padding:12px;background:#eef7f1;border-radius:6px;font-weight:bold}
+
 .site-header h1{margin:15px 0 6px;font-size:25px;color:#20374a}.site-header p{margin:0 0 14px;color:#637486;font-size:14px}.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:15px 0 20px}.tab-btn{background:#fff;color:#2c3e50;border:1px solid #cad6e1;border-radius:9px;padding:12px 9px;margin:0;min-height:49px;font-size:14px}.tab-btn:hover{background:#edf6f0;color:#146a3a}.tab-btn.active{background:#216b49;color:#fff;border-color:#216b49}.tab-btn:focus-visible{outline:3px solid #e0a932;outline-offset:2px}.tab-panel[hidden]{display:none}.tab-panel h2{margin-top:15px}@media(max-width:500px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab-btn{font-size:13px}.site-header h1{font-size:22px}}
 </style>
 </head>
@@ -15,9 +15,6 @@
 <nav class="tabs" role="tablist" aria-label="현황 분류">
 <button type="button" class="tab-btn active" id="tab-companies" role="tab" aria-selected="true" aria-controls="panel-companies" data-panel="companies">🏢 임대사 약속사항</button>
 <button type="button" class="tab-btn" id="tab-reports" role="tab" aria-selected="false" aria-controls="panel-reports" data-panel="reports">📋 보고양식</button>
-<button type="button" class="tab-btn" id="tab-cards" role="tab" aria-selected="false" aria-controls="panel-cards" data-panel="cards">💳 체크카드 기준</button>
-<button type="button" class="tab-btn" id="tab-meals" role="tab" aria-selected="false" aria-controls="panel-meals" data-panel="meals">🍱 식비 지급기준</button>
-<button type="button" class="tab-btn" id="tab-fuel" role="tab" aria-selected="false" aria-controls="panel-fuel" data-panel="fuel">🚗 유류비 계산기</button>
 </nav>
 <section class="tab-panel" role="tabpanel" id="panel-companies" aria-labelledby="tab-companies" >
 <h2>📊 임대사별 약속사항 현황</h2>
@@ -67,57 +64,6 @@
 출근일자: 
 ☆현장,임대사 명함. 현장개요표 사진첨부</textarea><button data-copy="form4">양식 4 복사하기</button></div>
 </section>
-<section class="tab-panel" role="tabpanel" id="panel-cards" aria-labelledby="tab-cards" hidden>
-<h2>💳 체크카드 사용기준 및 지급규정</h2>
-<div class="form-group rules">
-<h3>1. 차량 비치 조합카드</h3>
-<p><strong>사용 가능 항목</strong></p>
-<ul><li>차량 주유비</li><li>차량 수리비</li><li>주차비</li><li>집회 식대: <strong>1인당 10,000원 초과 사용 절대 금지</strong></li></ul>
-<p><strong>필수 준수사항</strong></p>
-<ul><li>카드 사용 시 <strong>지출품의서 작성 필수</strong></li><li>카드는 반드시 차량 썬바이저 카드보관함의 지정 위치에 비치</li></ul>
-</div>
-<div class="form-group rules">
-<h3>2. 지부 조합카드</h3>
-<p><strong>사용 가능 항목</strong></p>
-<ul><li>지부장 조직활동 관련 비용(식대, 교통비 등)</li><li>승인된 지부 행사비: <strong>승인 지원금액 한도 내 사용</strong></li></ul>
-</div>
-</section>
-<section class="tab-panel" role="tabpanel" id="panel-meals" aria-labelledby="tab-meals" hidden>
-<h2>🍱 식비 지급기준</h2>
-<div class="form-group rules">
-<h3>3. 식비 지급기준</h3>
-<div class="table-container"><table class="rules-table"><thead><tr><th>구분</th><th>1인당 지급기준</th><th>적용 내용</th></tr></thead><tbody>
-<tr><td>대외 식비</td><td>50,000원</td><td>임대사 교섭</td></tr>
-<tr><td>일반 식비</td><td>10,000원</td><td>일반 식사</td></tr>
-<tr><td>석식</td><td>20,000원</td><td>회의 및 기타 활동 시 석식 발생</td></tr>
-</tbody></table></div>
-<p class="muted">※ 차량 비치 조합카드로 결제하는 집회 식대는 별도로 1인당 10,000원 초과 사용 금지</p>
-</div>
-</section>
-<section class="tab-panel" role="tabpanel" id="panel-fuel" aria-labelledby="tab-fuel" hidden>
-<h2>🚗 개인차량 유류비 지급기준 및 계산기</h2>
-<div class="form-group rules">
-<h3>4. 개인차량 유류비 지급기준</h3>
-<p>개인차량 사용 시 <strong>주행거리 ÷ 연료별 기준연비 × 해당 유가</strong>로 산출합니다.</p>
-<div class="table-container"><table class="rules-table"><thead><tr><th>차량 연료</th><th>기준연비</th><th>계산식</th></tr></thead><tbody>
-<tr><td>휘발유·경유</td><td>10km/L</td><td>주행거리 ÷ 10 × 유가</td></tr>
-<tr><td>가스(LPG)</td><td>7km/L</td><td>주행거리 ÷ 7 × 유가</td></tr>
-<tr><td>전기</td><td>4km/kWh</td><td>주행거리 ÷ 4 × 전기 충전단가</td></tr>
-</tbody></table></div>
-<h4>유류비 계산기</h4>
-<div class="calc-grid">
-<label>차량 종류<select id="fuelType">
-<option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">가스(LPG)</option><option value="electric">전기차</option>
-</select></label>
-<label>주행거리 (km)<input id="travelKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="예: 120"></label>
-<label id="unitPriceLabel">유가 (원/L)<input id="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 1700"></label>
-
-</div>
-<p id="fuelNote" class="muted">휘발유 기준연비: 10km/L</p>
-<p id="fuelResult" class="calc-result" aria-live="polite">거리와 단가를 입력하면 계산 결과가 표시됩니다.</p>
-</div>
-</section>
-
 <script>
 const tabs=Array.from(document.querySelectorAll('.tab-btn'));
 function selectPanel(id,updateHash=true){
@@ -128,23 +74,6 @@ if(updateHash)history.replaceState(null,'','#'+id);
 tabs.forEach((btn,i)=>{btn.addEventListener('click',()=>selectPanel(btn.dataset.panel));btn.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const idx=event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[idx].focus();selectPanel(tabs[idx].dataset.panel);});});
 window.addEventListener('hashchange',()=>selectPanel(location.hash.slice(1),false));
 selectPanel(location.hash.slice(1),false);
-
-function updateFuelResult(){
-const type=document.getElementById('fuelType').value;
-const electric=type==='electric';
-const rate=electric?4:(type==='lpg'?7:10);
-document.getElementById('unitPriceLabel').firstChild.textContent=electric?'충전단가 (원/kWh)':'유가 (원/L)';
-document.getElementById('fuelNote').textContent=electric?'전기차 기준전비: 4km/kWh':type==='lpg'?'LPG 기준연비: 7km/L':'휘발유·경유 기준연비: 10km/L';
-const kmText=document.getElementById('travelKm').value;
-const priceText=document.getElementById('unitPrice').value;
-const result=document.getElementById('fuelResult');
-if(kmText===''||priceText===''){result.textContent='거리와 단가를 입력하면 계산 결과가 표시됩니다.';return;}
-const km=Number(kmText),price=Number(priceText);
-if(!Number.isFinite(km)||!Number.isFinite(price)||km<0||price<0){result.textContent='0 이상의 거리와 단가를 입력해주세요.';return;}
-result.textContent='예상 지급액: '+Math.round(km/rate*price).toLocaleString('ko-KR')+'원 (거리 '+km.toLocaleString('ko-KR')+'km ÷ '+rate+'km/'+(electric?'kWh':'L')+' × '+price.toLocaleString('ko-KR')+'원)';
-}
-['fuelType','travelKm','unitPrice'].forEach(id=>document.getElementById(id).addEventListener('input',updateFuelResult));
-updateFuelResult();
 
 const tbody=document.querySelector('#companyTable tbody');
 let companies=[];
